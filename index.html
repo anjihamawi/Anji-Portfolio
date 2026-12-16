@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anji Ayman Hamwi · Master builder of modular AI</title>
+<meta name="description" content="Anji Ayman Hamwi: PhD researcher at BITS Pilani Goa. LEGO Language, LEGO Task, LEGO Knowledge, physics- and quantum-inspired inference and compression, FlyMind, physical AI.">
+<meta property="og:title" content="Anji Ayman Hamwi · Master builder of modular AI">
+<meta property="og:description" content="Life is LEGO. Technology is LEGO. Intelligence is LEGO.">
+<meta property="og:image" content="assets/anji-lab.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Cairo:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#05060a;--bg2:#0a0c13;--card:#0c0f18;--line:#1a1f2e;--ink:#eef1f7;--ink2:#9aa3b5;--ink3:#5b6377;
+  --red:#ff3b47;--yellow:#ffc93c;--blue:#3d8bff;--green:#2fe08a;--purple:#a07bff;--cyan:#38e1ff;--orange:#ff8a3d}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3{font-family:'Space Grotesk',sans-serif;letter-spacing:-.035em;line-height:1}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1260px;margin:0 auto;padding:0 28px}
+canvas.gl{display:block;width:100%;height:560px;outline:none}
+
+nav{position:fixed;inset:0 0 auto;z-index:50;transition:.3s}
+nav.on{background:rgba(5,6,10,.72);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+nav .wrap{height:68px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;gap:10px;align-items:center;font:700 16px 'Space Grotesk'}
+.brand i{display:grid;grid-template-columns:repeat(2,8px);gap:3px}.brand b{width:8px;height:8px;border-radius:2px;display:block;box-shadow:0 0 10px currentColor}
+.links{display:flex;gap:24px;font-size:14px;color:var(--ink2)}.links a:hover{color:var(--ink)}
+@media(max-width:1000px){.links{display:none}}
+
+.kick{display:inline-flex;align-items:center;gap:10px;font:500 12px 'JetBrains Mono';letter-spacing:.18em;text-transform:uppercase;color:var(--ink2)}
+.kick s{width:18px;height:11px;border-radius:3px;background:var(--c,var(--red));position:relative;text-decoration:none;box-shadow:0 0 14px var(--c,var(--red))}
+.kick s::before{content:"";position:absolute;top:-4px;left:3px;width:4px;height:4px;border-radius:1px 1px 0 0;background:inherit;box-shadow:8px 0 0 var(--c,var(--red))}
+h2{font-size:clamp(46px,6.2vw,90px);font-weight:700;margin:18px 0 18px}
+h2 .g{background:linear-gradient(90deg,var(--c,#fff),#fff 70%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.one{font-size:clamp(17px,1.5vw,20px);color:var(--ink2);max-width:470px}
+.steps{list-style:none;display:flex;flex-direction:column;gap:7px;margin-top:34px;counter-reset:s}
+.steps li{counter-increment:s;display:flex;align-items:center;gap:14px;font:500 15px 'Space Grotesk';color:var(--ink3);transition:.45s}
+.steps li::before{content:counter(s,decimal-leading-zero);font:500 11px 'JetBrains Mono';width:30px;height:22px;display:grid;place-items:center;border-radius:6px;border:1px solid var(--line);transition:.45s}
+.steps li.on{color:var(--ink);transform:translateX(6px)}
+.steps li.on::before{background:var(--c,#fff);border-color:var(--c,#fff);color:#05060a;box-shadow:0 0 18px var(--c,#fff)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.chips span{font:500 13px 'Space Grotesk';padding:7px 13px;border-radius:99px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--ink)}
+section{position:relative;padding:100px 0}
+.sx{display:grid;grid-template-columns:.72fr 1.28fr;gap:20px;align-items:center}
+.sx.flip{grid-template-columns:1.28fr .72fr}.sx.flip>.tx{order:2}
+@media(max-width:900px){.sx,.sx.flip{grid-template-columns:1fr}.sx.flip>.tx{order:0}canvas.gl{height:260px!important}}
+.rv{opacity:0;transform:translateY(26px);transition:1s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+.sep{height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent)}
+
+.hero{min-height:100vh;display:flex;align-items:center;padding:90px 0 30px;position:relative}
+.hero .sx{grid-template-columns:.85fr 1.15fr}
+.ar{font:500 20px Cairo,sans-serif;color:var(--ink2);text-align:left}
+.hero h1{font-size:clamp(58px,7.8vw,118px);font-weight:700;letter-spacing:-.05em;line-height:.9;margin:10px 0 28px}
+.hero h1 span{display:block}.hero h1 .g{color:transparent;-webkit-text-stroke:1.5px #6b7390}
+.motto{font:500 clamp(20px,2vw,26px)/1.4 'Space Grotesk';max-width:520px}
+.motto b{font-weight:600;color:#05060a;padding:0 .2em;border-radius:6px}
+.role{margin-top:18px;color:var(--ink2);font-size:15px}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:12px;border:1px solid var(--line);font-weight:600;font-size:15px;transition:.25s;background:rgba(255,255,255,.03)}
+.btn:hover{transform:translateY(-2px);border-color:#3a4258}.btn.f{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#hero3d{height:720px}
+@media(max-width:900px){.hero .sx{grid-template-columns:1fr}#hero3d{height:430px}}
+
+.band{padding:70px 0 40px}
+.band p{font:600 clamp(28px,3.6vw,50px)/1.15 'Space Grotesk';letter-spacing:-.03em;max-width:1080px}
+.band p em{font-style:normal;color:var(--ink3)}
+
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:50px}
+.card{background:linear-gradient(180deg,#0b0e17,#07080e);border:1px solid var(--line);border-radius:28px;overflow:hidden}
+.card canvas.gl{height:440px}
+.card .cx{padding:4px 32px 32px}
+.card h3{font-size:32px;margin:12px 0 8px}
+.card p{color:var(--ink2);font-size:15.5px}
+.card .steps{flex-direction:row;flex-wrap:wrap;gap:16px;margin-top:18px}.card .steps li.on{transform:none}
+@media(max-width:900px){.duo{grid-template-columns:1fr}}
+.chip{display:inline-flex;gap:8px;align-items:center;font:600 13px 'Space Grotesk';padding:7px 14px;border-radius:99px;border:1px solid var(--line);margin-top:22px;transition:.6s}
+.chip i{width:8px;height:8px;border-radius:50%;background:var(--k,#38e1ff);box-shadow:0 0 12px var(--k,#38e1ff)}
+.si{display:inline-flex;gap:8px;font:700 14px 'Space Grotesk';padding:7px 14px;border-radius:99px;background:rgba(160,123,255,.14);color:#cdb9ff;border:1px solid rgba(160,123,255,.3)}
+.si span{opacity:.65;font-weight:500}
+
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.tags span{font-size:14px;padding:9px 15px;border-radius:99px;border:1px solid var(--line);background:rgba(255,255,255,.025)}
+.paper{border:1px solid #23304d;border-radius:26px;padding:36px;background:radial-gradient(400px 200px at 90% 0%,rgba(61,139,255,.18),transparent),var(--card)}
+.paper small{font:500 12px 'JetBrains Mono';color:#86a8ff;letter-spacing:.08em}
+.paper h3{font-size:26px;line-height:1.15;margin:14px 0 22px}
+.jr{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px;align-items:center}
+.jr img{width:100%;border-radius:26px;display:block;aspect-ratio:4/4.3;object-fit:cover;object-position:45% 22%;border:1px solid var(--line)}
+.tl div{display:grid;grid-template-columns:120px 1fr;gap:20px;padding:16px 0;border-top:1px solid var(--line)}
+.tl span{font:500 13px 'JetBrains Mono';color:var(--ink3);padding-top:3px}
+.tl b{font:600 18px 'Space Grotesk';display:block}.tl em{font-style:normal;color:var(--ink2);font-size:14.5px}
+@media(max-width:900px){.fields,.jr{grid-template-columns:1fr}.tl div{grid-template-columns:1fr;gap:2px}}
+.end{text-align:center;padding:140px 0 120px}
+.end h2{margin:20px auto 30px}.end .cta{justify-content:center}
+footer{color:var(--ink3);font-size:13px;border-top:1px solid var(--line);padding:24px 0}
+footer .wrap{display:flex;justify-content:space-between}
+</style>
+</head>
+<body>
+<nav id="nav"><div class="wrap">
+  <a class="brand" href="#top"><i><b style="background:var(--red);color:var(--red)"></b><b style="background:var(--yellow);color:var(--yellow)"></b><b style="background:var(--blue);color:var(--blue)"></b><b style="background:var(--green);color:var(--green)"></b></i>Anji Ayman Hamwi</a>
+  <div class="links"><a href="#security">Security</a><a href="#language">Language</a><a href="#task">Task</a><a href="#knowledge">Knowledge</a><a href="#speed">Inference & Compression</a><a href="#flymind">FlyMind</a><a href="#physical">Physical AI</a><a href="#journey">Journey</a></div>
+  <a class="btn" style="padding:8px 16px;font-size:14px" href="#contact">Contact</a>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap"><div class="sx">
+  <div class="tx rv">
+    <div class="kick"><s></s>Master builder of modular AI</div>
+    <div class="ar" dir="rtl" style="margin-top:22px">أنجي أيمن حموي</div>
+    <h1><span>Anji</span><span>Ayman</span><span class="g">Hamwi</span></h1>
+    <p class="motto">Life is <b style="background:var(--red)">LEGO</b>. Technology is <b style="background:var(--blue)">LEGO</b>. Intelligence is <b style="background:var(--green)">LEGO</b>.</p>
+    <p class="role">PhD Researcher · BITS Pilani, Goa</p>
+    <div class="cta"><a class="btn f" href="#security">Explore</a><a class="btn" href="https://www.researchgate.net/profile/Anji-Ayman-Hamwi" target="_blank" rel="noopener">ResearchGate ↗</a></div>
+  </div>
+  <canvas class="gl" id="c-hero" style="height:620px" aria-label="LEGO bricks assemble into a neural network with signals flowing between them"></canvas>
+</div></div></header>
+
+<section id="security"><div class="wrap"><div class="sx">
+  <div class="tx rv" style="--c:var(--blue)"><div class="kick" style="--c:var(--blue)"><s></s>Where I started</div>
+    <h2 style="--c:var(--blue)"><span class="g">Secure</span><br>AI</h2>
+    <p class="one">Federated learning and digital twins that catch attacks without anyone's data leaving home.</p>
+    <ol class="steps" id="st-sec"><li>Data stays local</li><li>Only updates travel</li><li>One global model</li><li>A digital twin of the network</li><li>Attack detected</li></ol></div>
+  <canvas class="gl" id="c-sec" aria-label="Federated learning: sites train locally and share only model updates; a digital twin detects an attack"></canvas>
+</div>
+<div class="fields" style="margin-top:40px">
+  <div class="rv"><div class="tags" style="margin-top:0"><span>Cybersecurity</span><span>Federated learning</span><span>Digital twins</span><span>Intrusion detection</span><span>Privacy-preserving AI</span><span>Adversarial ML</span><span>Blockchain security</span><span>Full-stack development</span></div></div>
+  <div class="paper rv"><small>PUBLISHED · SCIENTIFIC REPORTS · NATURE PORTFOLIO</small><h3>FL-TWIN: A Unified Federated Learning System for Intrusion Detection with Digital Twins Modelling</h3><a class="btn" href="https://doi.org/10.1038/s41598-026-58750-1" target="_blank" rel="noopener">Read the paper ↗</a></div>
+</div></div></section>
+
+<div class="band"><div class="wrap"><div class="kick rv" style="--c:var(--yellow)"><s></s>What I'm building now</div><p class="rv" style="margin-top:18px">I take AI apart, down to every neuron. <em>Then I rebuild it, brick by brick.</em></p></div></div>
+
+<section id="language"><div class="wrap"><div class="sx">
+  <div class="tx rv" style="--c:var(--red)"><div class="kick" style="--c:var(--red)"><s></s>LEGO · 01</div>
+    <h2 style="--c:var(--red)"><span class="g">LEGO</span><br>Language</h2>
+    <p class="one">Every language inside a model becomes a brick you can find, remove, put back and move to another model.</p>
+    <ol class="steps" id="st-lang"><li>Find</li><li>Snap out</li><li>Snap in</li><li>Move to another model</li></ol></div>
+  <canvas class="gl" id="c-lang" aria-label="A Swahili brick is found in Model A, snapped out, snapped back in, and moved to Model B"></canvas>
+</div></div></section>
+
+<section id="task"><div class="wrap"><div class="sx flip">
+  <div class="tx rv" style="--c:var(--yellow)"><div class="kick" style="--c:var(--yellow)"><s></s>LEGO · 02</div>
+    <h2 style="--c:var(--yellow)"><span class="g">LEGO</span><br>Task</h2>
+    <p class="one">Any task breaks into skill bricks, and the same bricks rebuild into new tasks.</p>
+    <ol class="steps" id="st-task"><li>One task</li><li>Skill bricks</li><li>A new task</li></ol></div>
+  <canvas class="gl" id="c-task" aria-label="A task built from skill bricks breaks apart and the bricks rebuild a different task"></canvas>
+</div></div></section>
+
+<section id="knowledge"><div class="wrap"><div class="sx">
+  <div class="tx rv" style="--c:var(--green)"><div class="kick" style="--c:var(--green)"><s></s>LEGO · 03</div>
+    <h2 style="--c:var(--green)"><span class="g">LEGO</span><br>Knowledge</h2>
+    <p class="one">New knowledge plugs in as its own brick and comes out cleanly. The model underneath stays as it was.</p>
+    <ol class="steps" id="st-know"><li>A trained model</li><li>Plug in knowledge</li><li>Nothing else changes</li><li>Remove cleanly</li></ol></div>
+  <canvas class="gl" id="c-know" aria-label="A knowledge brick plugs into a model, changes one answer, and is removed cleanly"></canvas>
+</div></div></section>
+
+<div class="sep"></div>
+<section id="speed"><div class="wrap">
+  <div class="rv" style="--c:var(--cyan)"><div class="kick" style="--c:var(--cyan)"><s></s>Inference · Compression</div>
+    <h2 style="--c:var(--cyan)"><span class="g">Faster.</span> Smaller.</h2>
+    <p class="one" style="max-width:640px">We use physics-inspired AI and quantum physics to make large models run faster and take up less space.</p>
+    <div class="chips"><span>Physics-inspired AI</span><span>Quantum physics</span></div></div>
+  <div class="duo">
+    <div class="card rv" style="--c:var(--cyan)"><canvas class="gl" id="c-qira" aria-label="Words pass through model layers; easy words exit early, hard words go deep"></canvas>
+      <div class="cx"><div class="kick" style="--c:var(--cyan)"><s></s>Inference</div><h3>QIRA</h3><p>Easy words exit early. Only the hard ones go all the way through the model.</p>
+      <ol class="steps" id="st-qira"><li>Read</li><li>Exit early</li><li>Go deep</li></ol></div></div>
+    <div class="card rv" style="--c:var(--purple)"><canvas class="gl" id="c-comp" aria-label="Model weights become a quantum wave, then collapse into a compact model"></canvas>
+      <div class="cx"><div class="kick" style="--c:var(--purple)"><s></s>Compression</div><h3>Quantum compression</h3><p>Weights spread into a quantum wave, then collapse into a compact model that keeps what matters.</p>
+      <ol class="steps" id="st-comp"><li>Large model</li><li>Superposition</li><li>Compact model</li></ol></div></div>
+  </div>
+</div></section>
+
+<section id="flymind" style="padding-top:60px"><div class="wrap"><div class="sx">
+  <div class="tx rv" style="--c:var(--purple)"><div class="kick" style="--c:var(--purple)"><s></s>Built from scratch</div>
+    <h2 style="--c:var(--purple)"><span class="g">FlyMind</span></h2>
+    <div class="si">S(AI) <span>· Super AI</span></div>
+    <p class="one" style="margin-top:20px">We build the model from scratch, out of a real fly brain.</p>
+    <ol class="steps" id="st-fly"><li>Living neurons</li><li>Neurons become bricks</li><li>An AI model</li><li>The model thinks</li></ol></div>
+  <canvas class="gl" id="c-fly" style="height:600px" aria-label="Living fly neurons fire signals, turn into bricks and assemble into an AI model"></canvas>
+</div></div></section>
+
+<section id="physical" style="padding-top:60px"><div class="wrap"><div class="sx flip">
+  <div class="tx rv" style="--c:var(--cyan)"><div class="kick" style="--c:var(--cyan)"><s></s>Physical AI</div>
+    <h2 style="--c:var(--cyan)"><span class="g">Humanoid</span><br>robotics</h2>
+    <p class="one">The software brain for humanoid robots, built from bricks, for Earth and Mars.</p>
+    <ol class="steps" id="st-robo"><li>Build the body</li><li>Snap in skills</li><li>Act on Earth</li><li>Act on Mars</li></ol></div>
+  <canvas class="gl" id="c-robo" style="height:600px" aria-label="A humanoid robot made of bricks assembles, receives skills and walks on Earth and then Mars"></canvas>
+</div></div></section>
+
+<div class="sep"></div>
+<section id="journey"><div class="wrap"><div class="jr">
+  <img class="rv" src="assets/anji-lab.jpg" alt="Anji Ayman Hamwi">
+  <div class="rv"><div class="kick" style="--c:var(--yellow)"><s></s>Journey</div><h2 style="font-size:clamp(38px,4.6vw,62px)">From Syria to Goa, brick by brick.</h2>
+    <div class="tl">
+      <div><span>2026 —</span><p><b>PhD, Computer Science & Information Systems</b><em>BITS Pilani, Goa</em></p></div>
+      <div><span>2024 — 2026</span><p><b>M.Tech, Cyber Security</b><em>Central University of Punjab</em></p></div>
+      <div><span>2023</span><p><b>Software Manager</b><em>ICT Incubator</em></p></div>
+      <div><span>2021 — 2023</span><p><b>Software Manager</b><em>The First Dream</em></p></div>
+      <div><span>2018 — 2023</span><p><b>B.Eng, Information Technology</b><em>University of Tartous, Syria</em></p></div>
+      <div><span>2017 — 2020</span><p><b>Freelance Web Developer</b><em>Self-employed</em></p></div>
+    </div></div>
+</div></div></section>
+
+<section class="end" id="contact"><div class="wrap">
+  <div class="kick rv"><s></s>Let's build</div>
+  <h2 class="rv">Have a brick that fits?</h2>
+  <div class="cta rv"><a class="btn f" href="mailto:anjianooj@gmail.com">anjianooj@gmail.com</a><a class="btn" href="https://www.researchgate.net/profile/Anji-Ayman-Hamwi" target="_blank" rel="noopener">ResearchGate ↗</a></div>
+</div></section>
+<footer><div class="wrap"><span>© <span id="yr"></span> Anji Ayman Hamwi</span><span>built brick by brick</span></div></footer>
+
+<script>
+document.getElementById('yr').textContent=new Date().getFullYear();
+const nav=document.getElementById('nav');addEventListener('scroll',()=>nav.classList.toggle('on',scrollY>20),{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+</script>
+<script src="motion.js"></script>
+</body>
+</html>
