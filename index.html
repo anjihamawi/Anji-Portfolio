@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Anji Ayman Hamwi · Master builder of modular AI</title>
-<meta name="description" content="Anji Ayman Hamwi: PhD researcher at BITS Pilani Goa. LEGO Language, LEGO Task, LEGO Knowledge, physics- and quantum-inspired inference and compression, FlyMind, physical AI.">
+<title>Anji Ayman Hamwi · Neural Surgery &amp; Modular AI</title>
+<meta name="description" content="Anji Ayman Hamwi: PhD researcher at BITS Pilani Goa. Performing precision neural surgery to transform monolithic AI into LEGO bricks—Security, Language, Task & Knowledge, Inference & Compression, FlyMind, and Physical AI.">
 <meta property="og:title" content="Anji Ayman Hamwi · Master builder of modular AI">
 <meta property="og:description" content="Life is LEGO. Technology is LEGO. Intelligence is LEGO.">
 <meta property="og:image" content="assets/anji-lab.jpg">
@@ -12,210 +12,630 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Cairo:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#05060a;--bg2:#0a0c13;--card:#0c0f18;--line:#1a1f2e;--ink:#eef1f7;--ink2:#9aa3b5;--ink3:#5b6377;
-  --red:#ff3b47;--yellow:#ffc93c;--blue:#3d8bff;--green:#2fe08a;--purple:#a07bff;--cyan:#38e1ff;--orange:#ff8a3d}
+:root{
+  --bg:#05060a;--bg2:#0a0c13;--card:#0c0f18;--line:#1a1f2e;--ink:#eef1f7;--ink2:#9aa3b5;--ink3:#5b6377;
+  --red:#ff3b47;--yellow:#ffc93c;--blue:#3d8bff;--green:#2fe08a;--purple:#a07bff;--cyan:#38e1ff;--orange:#ff8a3d;
+  --active-c:#3d8bff;
+}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;position:relative}
 h1,h2,h3{font-family:'Space Grotesk',sans-serif;letter-spacing:-.035em;line-height:1}
 a{color:inherit;text-decoration:none}
-.wrap{max-width:1260px;margin:0 auto;padding:0 28px}
-canvas.gl{display:block;width:100%;height:560px;outline:none}
+.wrap{max-width:1260px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
 
-nav{position:fixed;inset:0 0 auto;z-index:50;transition:.3s}
-nav.on{background:rgba(5,6,10,.72);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+/* Ambient animated LEGO stud grid & dynamic section aura */
+.bg-grid{
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:radial-gradient(rgba(154,163,181,.13) 1px,transparent 1px);
+  background-size:32px 32px;
+  mask-image:radial-gradient(ellipse 80% 70% at 50% 35%,#000 10%,transparent 90%);
+  -webkit-mask-image:radial-gradient(ellipse 80% 70% at 50% 35%,#000 10%,transparent 90%);
+  opacity:.65;
+}
+.bg-aura{
+  position:fixed;inset:-20%;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(640px 520px at 78% 22%,color-mix(in srgb,var(--active-c) 14%,transparent),transparent 70%),
+    radial-gradient(520px 440px at 14% 72%,color-mix(in srgb,var(--active-c) 9%,transparent),transparent 72%);
+  transition:background 1.1s ease,opacity .8s ease;
+  will-change:transform;
+  animation:auraFloat 16s ease-in-out infinite alternate;
+}
+@keyframes auraFloat{
+  0%{transform:translate3d(0,0,0) scale(1)}
+  50%{transform:translate3d(-1.5%,1.5%,0) scale(1.04)}
+  100%{transform:translate3d(1.5%,-1%,0) scale(.98)}
+}
+
+/* Top reading progress bar */
+.progress-bar{
+  position:fixed;top:0;left:0;height:2.5px;width:100%;z-index:100;pointer-events:none;
+  transform-origin:0 50%;transform:scaleX(0);
+  background:linear-gradient(90deg,var(--active-c),#fff);
+  box-shadow:0 0 14px var(--active-c);
+  transition:background .6s ease,box-shadow .6s ease;
+}
+
+/* Navigation */
+nav{position:fixed;inset:0 0 auto;z-index:50;transition:background .35s ease,border-color .35s ease,backdrop-filter .35s ease}
+nav.on{background:rgba(5,6,10,.76);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid rgba(255,255,255,.07)}
 nav .wrap{height:68px;display:flex;align-items:center;justify-content:space-between}
-.brand{display:flex;gap:10px;align-items:center;font:700 16px 'Space Grotesk'}
-.brand i{display:grid;grid-template-columns:repeat(2,8px);gap:3px}.brand b{width:8px;height:8px;border-radius:2px;display:block;box-shadow:0 0 10px currentColor}
-.links{display:flex;gap:24px;font-size:14px;color:var(--ink2)}.links a:hover{color:var(--ink)}
+.brand{display:flex;gap:11px;align-items:center;font:700 16px 'Space Grotesk'}
+.brand i{display:grid;grid-template-columns:repeat(2,8px);gap:3px;transition:transform .45s cubic-bezier(.34,1.56,.64,1)}
+.brand b{width:8px;height:8px;border-radius:2px;display:block;box-shadow:0 0 10px currentColor;transition:transform .4s cubic-bezier(.34,1.56,.64,1)}
+.brand:hover i{transform:rotate(90deg) scale(1.08)}
+.brand:hover b:nth-child(1){transform:translate(-1px,-1px)}
+.brand:hover b:nth-child(2){transform:translate(1px,-1px)}
+.brand:hover b:nth-child(3){transform:translate(-1px,1px)}
+.brand:hover b:nth-child(4){transform:translate(1px,1px)}
+.links{display:flex;gap:22px;font-size:14px;color:var(--ink2)}
+.links a{position:relative;padding:6px 0;transition:color .25s ease}
+.links a::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:2px;
+  background:var(--active-c);box-shadow:0 0 10px var(--active-c);
+  transform:scaleX(0);transform-origin:center;transition:transform .32s cubic-bezier(.22,1,.36,1),background .4s ease;
+}
+.links a:hover{color:var(--ink)}
+.links a.active{color:var(--ink)}
+.links a.active::after{transform:scaleX(1)}
 @media(max-width:1000px){.links{display:none}}
 
-.kick{display:inline-flex;align-items:center;gap:10px;font:500 12px 'JetBrains Mono';letter-spacing:.18em;text-transform:uppercase;color:var(--ink2)}
-.kick s{width:18px;height:11px;border-radius:3px;background:var(--c,var(--red));position:relative;text-decoration:none;box-shadow:0 0 14px var(--c,var(--red))}
-.kick s::before{content:"";position:absolute;top:-4px;left:3px;width:4px;height:4px;border-radius:1px 1px 0 0;background:inherit;box-shadow:8px 0 0 var(--c,var(--red))}
-h2{font-size:clamp(46px,6.2vw,90px);font-weight:700;margin:18px 0 18px}
-h2 .g{background:linear-gradient(90deg,var(--c,#fff),#fff 70%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.one{font-size:clamp(17px,1.5vw,20px);color:var(--ink2);max-width:470px}
-.steps{list-style:none;display:flex;flex-direction:column;gap:7px;margin-top:34px;counter-reset:s}
-.steps li{counter-increment:s;display:flex;align-items:center;gap:14px;font:500 15px 'Space Grotesk';color:var(--ink3);transition:.45s}
-.steps li::before{content:counter(s,decimal-leading-zero);font:500 11px 'JetBrains Mono';width:30px;height:22px;display:grid;place-items:center;border-radius:6px;border:1px solid var(--line);transition:.45s}
-.steps li.on{color:var(--ink);transform:translateX(6px)}
-.steps li.on::before{background:var(--c,#fff);border-color:var(--c,#fff);color:#05060a;box-shadow:0 0 18px var(--c,#fff)}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
-.chips span{font:500 13px 'Space Grotesk';padding:7px 13px;border-radius:99px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--ink)}
-section{position:relative;padding:100px 0}
-.sx{display:grid;grid-template-columns:.72fr 1.28fr;gap:20px;align-items:center}
-.sx.flip{grid-template-columns:1.28fr .72fr}.sx.flip>.tx{order:2}
-@media(max-width:900px){.sx,.sx.flip{grid-template-columns:1fr}.sx.flip>.tx{order:0}canvas.gl{height:260px!important}}
-.rv{opacity:0;transform:translateY(26px);transition:1s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
-.sep{height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent)}
+/* Interactive Canvas Stage */
+.stage{
+  position:relative;border-radius:24px;
+  background:radial-gradient(ellipse at 50% 50%,rgba(255,255,255,.022),rgba(255,255,255,.004) 72%,transparent);
+  border:1px solid rgba(255,255,255,.055);
+  box-shadow:0 24px 80px -36px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.05);
+  transition:border-color .4s ease,box-shadow .4s ease,transform .45s cubic-bezier(.22,1,.36,1);
+  overflow:hidden;
+}
+.stage:hover{
+  border-color:color-mix(in srgb,var(--c,var(--blue)) 32%,rgba(255,255,255,.08));
+  box-shadow:0 30px 90px -34px rgba(0,0,0,.9),0 0 42px -18px color-mix(in srgb,var(--c,var(--blue)) 35%,transparent),inset 0 1px 0 rgba(255,255,255,.08);
+}
+.stage::before{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:1;opacity:0;
+  background:radial-gradient(360px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--c,var(--blue)) 12%,transparent),transparent 65%);
+  transition:opacity .35s ease;
+}
+.stage:hover::before{opacity:1}
+.hero .stage{background:transparent;border-color:transparent;box-shadow:none}
+.hero .stage:hover{border-color:transparent;box-shadow:none}
+.hero .stage::before{display:none}
+canvas.gl{display:block;width:100%;height:560px;outline:none;cursor:pointer;position:relative;z-index:2}
 
-.hero{min-height:100vh;display:flex;align-items:center;padding:90px 0 30px;position:relative}
+/* Subtle on-hover scene playback controls (injected by motion.js) */
+.stage-ui{
+  position:absolute;right:14px;bottom:14px;z-index:5;display:flex;align-items:center;gap:6px;
+  opacity:0;transform:translateY(4px);transition:opacity .28s ease,transform .28s ease;
+}
+.stage:hover .stage-ui,.stage.paused .stage-ui{opacity:1;transform:none}
+.stage-btn{
+  appearance:none;border:1px solid rgba(255,255,255,.12);background:rgba(10,13,22,.78);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--ink2);
+  height:30px;padding:0 10px;border-radius:99px;font:500 11px 'JetBrains Mono',monospace;
+  display:inline-flex;align-items:center;gap:5px;cursor:pointer;
+  transition:color .2s,border-color .2s,transform .2s,background .2s;
+}
+.stage-btn:hover{color:var(--ink);border-color:color-mix(in srgb,var(--c,var(--blue)) 55%,rgba(255,255,255,.2));background:rgba(18,23,38,.92);transform:translateY(-1px)}
+
+/* Kickers & Headings */
+.kick{display:inline-flex;align-items:center;gap:10px;font:500 12px 'JetBrains Mono';letter-spacing:.18em;text-transform:uppercase;color:var(--ink2)}
+.kick s{
+  width:18px;height:11px;border-radius:3px;background:var(--c,var(--red));position:relative;text-decoration:none;
+  box-shadow:0 0 16px var(--c,var(--red));
+  animation:brickPulse 3.2s ease-in-out infinite;
+}
+.kick s::before{content:"";position:absolute;top:-4px;left:3px;width:4px;height:4px;border-radius:1px 1px 0 0;background:inherit;box-shadow:8px 0 0 var(--c,var(--red))}
+@keyframes brickPulse{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+
+h2{font-size:clamp(46px,6.2vw,90px);font-weight:700;margin:18px 0 18px}
+h2 .g{
+  background:linear-gradient(100deg,var(--c,#fff) 0%,#fff 55%,var(--c,#fff) 100%);
+  background-size:200% auto;
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:gradFlow 7s ease-in-out infinite;
+}
+@keyframes gradFlow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.one{font-size:clamp(17px,1.5vw,20px);color:var(--ink2);max-width:470px}
+
+/* Interactive Steps with live progress fill */
+.steps{list-style:none;display:flex;flex-direction:column;gap:8px;margin-top:34px;counter-reset:s}
+.steps li{
+  counter-increment:s;position:relative;display:flex;align-items:center;gap:14px;
+  font:500 15px 'Space Grotesk';color:var(--ink3);padding:6px 12px 6px 0;border-radius:10px;
+  cursor:pointer;user-select:none;
+  transition:color .35s ease,transform .4s cubic-bezier(.22,1,.36,1);
+}
+.steps li:hover{color:var(--ink2);transform:translateX(4px)}
+.steps li::before{
+  content:counter(s,decimal-leading-zero);font:500 11px 'JetBrains Mono';width:32px;height:24px;
+  display:grid;place-items:center;border-radius:7px;border:1px solid var(--line);background:rgba(255,255,255,.02);
+  transition:background .35s ease,border-color .35s ease,color .35s ease,box-shadow .35s ease,transform .35s cubic-bezier(.34,1.56,.64,1);
+}
+.steps li::after{
+  content:"";position:absolute;left:46px;right:12px;bottom:0;height:1.5px;border-radius:2px;
+  background:linear-gradient(90deg,var(--c,#fff),transparent);
+  transform-origin:0 50%;transform:scaleX(0);opacity:0;
+  transition:opacity .25s ease;
+}
+.steps li.on{color:var(--ink);transform:translateX(8px)}
+.steps li.on::before{
+  background:var(--c,#fff);border-color:var(--c,#fff);color:#05060a;
+  box-shadow:0 0 20px var(--c,#fff);transform:scale(1.06);
+}
+.steps li.on::after{opacity:.75;transform:scaleX(var(--p,0))}
+
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.chips span{
+  font:500 13px 'Space Grotesk';padding:7px 14px;border-radius:99px;border:1px solid var(--line);
+  background:rgba(255,255,255,.03);color:var(--ink);
+  transition:transform .3s cubic-bezier(.34,1.56,.64,1),border-color .3s,box-shadow .3s;
+}
+.chips span:hover{transform:translateY(-2px);border-color:var(--cyan);box-shadow:0 6px 20px -8px var(--cyan)}
+
+section{position:relative;padding:104px 0}
+.sx{display:grid;grid-template-columns:.72fr 1.28fr;gap:28px;align-items:center}
+.sx.flip{grid-template-columns:1.28fr .72fr}.sx.flip>.tx{order:2}
+@media(max-width:900px){.sx,.sx.flip{grid-template-columns:1fr}.sx.flip>.tx{order:0}canvas.gl{height:280px!important}}
+
+/* Choreography Reveals */
+.rv{opacity:0;transform:translateY(32px) scale(.985);filter:blur(4px);transition:opacity .9s cubic-bezier(.22,1,.36,1),transform .95s cubic-bezier(.22,1,.36,1),filter .9s cubic-bezier(.22,1,.36,1)}
+.rv.in{opacity:1;transform:none;filter:none}
+
+.sep{height:1px;background:linear-gradient(90deg,transparent,rgba(154,163,181,.22),transparent);position:relative;z-index:1}
+
+/* Hero Section */
+.hero{min-height:100vh;display:flex;align-items:center;padding:90px 0 36px;position:relative}
 .hero .sx{grid-template-columns:.85fr 1.15fr}
 .ar{font:500 20px Cairo,sans-serif;color:var(--ink2);text-align:left}
-.hero h1{font-size:clamp(58px,7.8vw,118px);font-weight:700;letter-spacing:-.05em;line-height:.9;margin:10px 0 28px}
-.hero h1 span{display:block}.hero h1 .g{color:transparent;-webkit-text-stroke:1.5px #6b7390}
-.motto{font:500 clamp(20px,2vw,26px)/1.4 'Space Grotesk';max-width:520px}
-.motto b{font-weight:600;color:#05060a;padding:0 .2em;border-radius:6px}
+.hero h1{font-size:clamp(58px,7.8vw,118px);font-weight:700;letter-spacing:-.05em;line-height:.92;margin:10px 0 28px}
+.hero h1 .line{display:block;overflow:hidden;padding-bottom:.04em}
+.hero h1 .line span{
+  display:block;transform:translateY(112%);opacity:0;
+  animation:heroRise .95s cubic-bezier(.16,1,.3,1) forwards;
+  animation-delay:var(--d,0s);
+}
+@keyframes heroRise{to{transform:translateY(0);opacity:1}}
+.hero h1 .g{
+  color:transparent;-webkit-text-stroke:1.5px #7c86a8;
+  transition:-webkit-text-stroke-color .4s ease,text-shadow .4s ease;
+}
+.hero h1:hover .g{-webkit-text-stroke-color:#b8c3e6;text-shadow:0 0 34px rgba(124,134,168,.35)}
+
+/* Tactile LEGO brick badges in Motto */
+.motto{font:500 clamp(20px,2vw,26px)/1.55 'Space Grotesk';max-width:540px}
+.motto b{
+  position:relative;display:inline-block;font-weight:700;color:#05060a;
+  padding:.02em .3em .04em;margin:0 .06em;border-radius:6px;
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.38),inset 0 -3px 0 rgba(0,0,0,.22),0 6px 18px -6px rgba(0,0,0,.6);
+  transition:transform .32s cubic-bezier(.34,1.56,.64,1),box-shadow .32s ease;
+  cursor:default;
+}
+.motto b::before{
+  content:"";position:absolute;top:-4px;left:18%;width:22%;height:4px;border-radius:2px 2px 0 0;
+  background:inherit;box-shadow:1.35em 0 0 0 transparent;
+}
+.motto b::after{
+  content:"";position:absolute;top:-4px;right:18%;width:22%;height:4px;border-radius:2px 2px 0 0;
+  background:inherit;
+}
+.motto b:hover{transform:translateY(-4px) rotate(-2deg) scale(1.06);box-shadow:inset 0 2px 0 rgba(255,255,255,.45),inset 0 -3px 0 rgba(0,0,0,.22),0 12px 26px -6px rgba(0,0,0,.8)}
+.motto b:nth-of-type(2):hover{transform:translateY(-4px) rotate(2deg) scale(1.06)}
+
 .role{margin-top:18px;color:var(--ink2);font-size:15px}
-.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:12px;border:1px solid var(--line);font-weight:600;font-size:15px;transition:.25s;background:rgba(255,255,255,.03)}
-.btn:hover{transform:translateY(-2px);border-color:#3a4258}.btn.f{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-#hero3d{height:720px}
-@media(max-width:900px){.hero .sx{grid-template-columns:1fr}#hero3d{height:430px}}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.btn{
+  position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:8px;
+  padding:12px 22px;border-radius:12px;border:1px solid var(--line);
+  font-weight:600;font-size:15px;background:rgba(255,255,255,.03);
+  transition:transform .3s cubic-bezier(.34,1.56,.64,1),border-color .3s ease,box-shadow .3s ease,background .3s ease;
+  will-change:transform;
+}
+.btn::before{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.16) 50%,transparent 70%);
+  transform:translateX(-120%);transition:transform .65s cubic-bezier(.22,1,.36,1);
+}
+.btn:hover::before{transform:translateX(120%)}
+.btn:hover{transform:translateY(-2px);border-color:#445070;box-shadow:0 12px 28px -12px rgba(0,0,0,.8)}
+.btn.f{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.f:hover{box-shadow:0 12px 32px -10px rgba(238,241,247,.42)}
 
-.band{padding:70px 0 40px}
+.hero-stagger{opacity:0;transform:translateY(18px);animation:heroFade .85s cubic-bezier(.22,1,.36,1) forwards;animation-delay:var(--d,0s)}
+@keyframes heroFade{to{opacity:1;transform:none}}
+
+@media(max-width:900px){.hero .sx{grid-template-columns:1fr}}
+
+/* Manifesto Band */
+.band{padding:76px 0 46px}
 .band p{font:600 clamp(28px,3.6vw,50px)/1.15 'Space Grotesk';letter-spacing:-.03em;max-width:1080px}
-.band p em{font-style:normal;color:var(--ink3)}
+.band p em{font-style:normal;color:var(--ink3);transition:color .8s ease}
+.band p.in em{color:var(--ink2)}
 
-.duo{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:50px}
-.card{background:linear-gradient(180deg,#0b0e17,#07080e);border:1px solid var(--line);border-radius:28px;overflow:hidden}
+/* Duo Cards (QIRA & Quantum Compression) */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:50px}
+.card{
+  position:relative;background:linear-gradient(180deg,#0c101b,#07080e);
+  border:1px solid var(--line);border-radius:28px;overflow:hidden;
+  transition:transform .45s cubic-bezier(.22,1,.36,1),border-color .4s ease,box-shadow .45s ease;
+}
+.card::before{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:1;opacity:0;
+  background:radial-gradient(420px circle at var(--mx,50%) var(--my,20%),color-mix(in srgb,var(--c,var(--cyan)) 14%,transparent),transparent 65%);
+  transition:opacity .35s ease;
+}
+.card:hover{
+  transform:translateY(-4px);
+  border-color:color-mix(in srgb,var(--c,var(--cyan)) 42%,rgba(255,255,255,.1));
+  box-shadow:0 26px 70px -30px rgba(0,0,0,.9),0 0 46px -22px color-mix(in srgb,var(--c,var(--cyan)) 40%,transparent);
+}
+.card:hover::before{opacity:1}
+.card .stage{border:none;border-radius:0;box-shadow:none;background:transparent}
+.card .stage:hover{box-shadow:none;border:none}
 .card canvas.gl{height:440px}
-.card .cx{padding:4px 32px 32px}
+.card .cx{padding:8px 32px 32px;position:relative;z-index:2}
 .card h3{font-size:32px;margin:12px 0 8px}
 .card p{color:var(--ink2);font-size:15.5px}
-.card .steps{flex-direction:row;flex-wrap:wrap;gap:16px;margin-top:18px}.card .steps li.on{transform:none}
+.card .steps{flex-direction:row;flex-wrap:wrap;gap:14px;margin-top:18px}
+.card .steps li{padding:4px 8px 6px 0}
+.card .steps li.on{transform:none}
+.card .steps li::after{left:40px;right:4px}
 @media(max-width:900px){.duo{grid-template-columns:1fr}}
-.chip{display:inline-flex;gap:8px;align-items:center;font:600 13px 'Space Grotesk';padding:7px 14px;border-radius:99px;border:1px solid var(--line);margin-top:22px;transition:.6s}
-.chip i{width:8px;height:8px;border-radius:50%;background:var(--k,#38e1ff);box-shadow:0 0 12px var(--k,#38e1ff)}
-.si{display:inline-flex;gap:8px;font:700 14px 'Space Grotesk';padding:7px 14px;border-radius:99px;background:rgba(160,123,255,.14);color:#cdb9ff;border:1px solid rgba(160,123,255,.3)}
+
+.si{
+  display:inline-flex;gap:8px;font:700 14px 'Space Grotesk';padding:7px 14px;border-radius:99px;
+  background:rgba(160,123,255,.14);color:#cdb9ff;border:1px solid rgba(160,123,255,.32);
+  box-shadow:0 0 24px -8px rgba(160,123,255,.6);
+}
 .si span{opacity:.65;font-weight:500}
 
+/* Security Tags & Paper */
 .fields{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
-.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
-.tags span{font-size:14px;padding:9px 15px;border-radius:99px;border:1px solid var(--line);background:rgba(255,255,255,.025)}
-.paper{border:1px solid #23304d;border-radius:26px;padding:36px;background:radial-gradient(400px 200px at 90% 0%,rgba(61,139,255,.18),transparent),var(--card)}
+.tags{display:flex;flex-wrap:wrap;gap:9px;margin-top:26px}
+.tags span{
+  font-size:14px;padding:9px 15px;border-radius:99px;border:1px solid var(--line);
+  background:rgba(255,255,255,.025);cursor:default;
+  opacity:0;transform:translateY(14px) scale(.95);
+  transition:opacity .55s cubic-bezier(.22,1,.36,1),transform .45s cubic-bezier(.34,1.56,.64,1),border-color .3s ease,background .3s ease,box-shadow .3s ease;
+}
+.rv.in .tags span{opacity:1;transform:none;transition-delay:calc(var(--i,0) * 55ms)}
+.rv.in .tags span:hover{
+  transition-delay:0ms;transform:translateY(-3px) scale(1.04);
+  border-color:rgba(61,139,255,.55);background:rgba(61,139,255,.1);
+  box-shadow:0 10px 24px -12px rgba(61,139,255,.65);
+}
+
+.paper{
+  position:relative;overflow:hidden;border:1px solid #23304d;border-radius:26px;padding:36px;
+  background:radial-gradient(400px 200px at 90% 0%,rgba(61,139,255,.18),transparent),var(--card);
+  transition:transform .45s cubic-bezier(.22,1,.36,1),border-color .35s ease,box-shadow .45s ease;
+}
+.paper::before{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:0;
+  background:radial-gradient(360px circle at var(--mx,80%) var(--my,10%),rgba(61,139,255,.2),transparent 65%);
+  transition:opacity .35s ease;
+}
+.paper:hover{transform:translateY(-4px);border-color:rgba(61,139,255,.55);box-shadow:0 24px 64px -26px rgba(61,139,255,.35)}
+.paper:hover::before{opacity:1}
 .paper small{font:500 12px 'JetBrains Mono';color:#86a8ff;letter-spacing:.08em}
 .paper h3{font-size:26px;line-height:1.15;margin:14px 0 22px}
+
+/* Auto-Synced Section Publication Shelves & Google Scholar Links */
+.pub-shelf{margin-top:34px}
+.pub-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}
+.pub-card{
+  position:relative;overflow:hidden;border-radius:22px;padding:24px 28px;
+  border:1px solid color-mix(in srgb,var(--c,var(--blue)) 32%,rgba(255,255,255,.08));
+  background:radial-gradient(380px 180px at 92% 0%,color-mix(in srgb,var(--c,var(--blue)) 16%,transparent),transparent),var(--card);
+  transition:transform .4s cubic-bezier(.22,1,.36,1),border-color .35s ease,box-shadow .4s ease;
+}
+.pub-card:hover{
+  transform:translateY(-3px);
+  border-color:color-mix(in srgb,var(--c,var(--blue)) 60%,rgba(255,255,255,.14));
+  box-shadow:0 22px 56px -26px color-mix(in srgb,var(--c,var(--blue)) 45%,transparent);
+}
+.pub-meta{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.pub-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  font:500 11.5px 'JetBrains Mono';letter-spacing:.07em;text-transform:uppercase;
+  color:color-mix(in srgb,var(--c,var(--blue)) 65%,#fff);
+}
+.pub-badge i{
+  width:7px;height:7px;border-radius:50%;background:var(--c,var(--blue));
+  box-shadow:0 0 10px var(--c,var(--blue));
+}
+.pub-cite{
+  font:500 11px 'JetBrains Mono';padding:4px 10px;border-radius:99px;
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:var(--ink2);
+}
+.pub-card h4{font:600 20px/1.25 'Space Grotesk',sans-serif;letter-spacing:-.02em;margin-bottom:18px;color:var(--ink)}
+.pub-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.pub-btn{padding:9px 16px;font-size:13.5px}
+.pub-empty{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  padding:14px 20px;border-radius:16px;
+  border:1px solid rgba(255,255,255,.07);
+  background:linear-gradient(90deg,color-mix(in srgb,var(--c,var(--blue)) 6%,rgba(255,255,255,.015)),rgba(255,255,255,.015));
+  transition:border-color .3s ease,background .3s ease;
+}
+.pub-empty:hover{
+  border-color:color-mix(in srgb,var(--c,var(--blue)) 34%,rgba(255,255,255,.1));
+}
+.pub-live{display:inline-flex;align-items:center;gap:10px;font:500 12.5px 'JetBrains Mono';color:var(--ink2)}
+.pub-live i{
+  width:7px;height:7px;border-radius:50%;background:var(--c,var(--blue));
+  box-shadow:0 0 10px var(--c,var(--blue));
+  animation:livePulse 2.4s ease-in-out infinite;
+}
+.pub-live i.spin{animation:livePulse .7s ease-in-out infinite}
+@keyframes livePulse{0%,100%{opacity:.45;transform:scale(.9)}50%{opacity:1;transform:scale(1.2)}}
+.pub-scholar{
+  display:inline-flex;align-items:center;gap:8px;
+  font:600 13px 'Space Grotesk',sans-serif;color:var(--ink);
+  padding:7px 14px;border-radius:99px;
+  border:1px solid color-mix(in srgb,var(--c,var(--blue)) 34%,rgba(255,255,255,.12));
+  background:rgba(255,255,255,.03);
+  transition:transform .28s cubic-bezier(.34,1.56,.64,1),border-color .28s ease,background .28s ease,box-shadow .28s ease;
+}
+.pub-scholar:hover{
+  transform:translateY(-2px);
+  border-color:var(--c,var(--blue));
+  background:color-mix(in srgb,var(--c,var(--blue)) 14%,transparent);
+  box-shadow:0 10px 24px -12px var(--c,var(--blue));
+}
+.pub-scholar .s-dot{width:7px;height:7px;border-radius:2px;background:var(--c,var(--blue));box-shadow:0 0 8px var(--c,var(--blue))}
+
+/* Journey & Animated Timeline */
 .jr{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px;align-items:center}
-.jr img{width:100%;border-radius:26px;display:block;aspect-ratio:4/4.3;object-fit:cover;object-position:45% 22%;border:1px solid var(--line)}
-.tl div{display:grid;grid-template-columns:120px 1fr;gap:20px;padding:16px 0;border-top:1px solid var(--line)}
+.jr-photo{
+  position:relative;border-radius:26px;overflow:hidden;border:1px solid var(--line);
+  box-shadow:0 24px 70px -30px rgba(0,0,0,.9);
+  transition:transform .55s cubic-bezier(.22,1,.36,1),border-color .4s ease,box-shadow .55s ease;
+}
+.jr-photo:hover{transform:translateY(-4px) scale(1.01);border-color:rgba(255,201,60,.45);box-shadow:0 30px 80px -28px rgba(0,0,0,.95),0 0 42px -18px rgba(255,201,60,.35)}
+.jr img{width:100%;display:block;aspect-ratio:4/4.3;object-fit:cover;object-position:45% 22%;transition:transform .7s cubic-bezier(.22,1,.36,1)}
+.jr-photo:hover img{transform:scale(1.035)}
+
+.tl{position:relative;padding-left:22px;margin-top:8px}
+.tl::before{
+  content:"";position:absolute;left:5px;top:14px;bottom:14px;width:2px;
+  background:linear-gradient(180deg,var(--yellow),rgba(255,201,60,.18));
+  transform-origin:top;transform:scaleY(0);
+  transition:transform 1.15s cubic-bezier(.22,1,.36,1) .15s;
+}
+.rv.in .tl::before{transform:scaleY(1)}
+.tl div{
+  position:relative;display:grid;grid-template-columns:120px 1fr;gap:20px;padding:16px 0;
+  border-top:1px solid var(--line);
+  opacity:0;transform:translateX(-14px);
+  transition:opacity .65s cubic-bezier(.22,1,.36,1),transform .65s cubic-bezier(.22,1,.36,1),border-color .3s ease;
+}
+.rv.in .tl div{opacity:1;transform:none;transition-delay:calc(var(--i,0) * 90ms + 120ms)}
+.tl div::before{
+  content:"";position:absolute;left:-21px;top:24px;width:10px;height:10px;border-radius:3px;
+  background:var(--bg);border:2px solid var(--yellow);
+  box-shadow:0 0 12px rgba(255,201,60,.55);
+  transition:transform .3s cubic-bezier(.34,1.56,.64,1),background .3s ease;
+}
+.tl div:hover::before{transform:scale(1.35) rotate(45deg);background:var(--yellow)}
 .tl span{font:500 13px 'JetBrains Mono';color:var(--ink3);padding-top:3px}
-.tl b{font:600 18px 'Space Grotesk';display:block}.tl em{font-style:normal;color:var(--ink2);font-size:14.5px}
+.tl b{font:600 18px 'Space Grotesk';display:block}
+.tl em{font-style:normal;color:var(--ink2);font-size:14.5px}
 @media(max-width:900px){.fields,.jr{grid-template-columns:1fr}.tl div{grid-template-columns:1fr;gap:2px}}
+
+/* Contact & Footer */
 .end{text-align:center;padding:140px 0 120px}
 .end h2{margin:20px auto 30px}.end .cta{justify-content:center}
-footer{color:var(--ink3);font-size:13px;border-top:1px solid var(--line);padding:24px 0}
+footer{color:var(--ink3);font-size:13px;border-top:1px solid var(--line);padding:24px 0;position:relative;z-index:1}
 footer .wrap{display:flex;justify-content:space-between}
+
+@media (prefers-reduced-motion: reduce){
+  .bg-aura,.kick s,h2 .g{animation:none!important}
+  .hero h1 .line span,.hero-stagger,.rv,.tags span,.tl div,.tl::before{opacity:1!important;transform:none!important;filter:none!important;animation:none!important;transition:none!important}
+}
 </style>
 </head>
 <body>
+<div class="bg-grid" aria-hidden="true"></div>
+<div class="bg-aura" aria-hidden="true"></div>
+<div class="progress-bar" id="progress-bar" aria-hidden="true"></div>
+
 <nav id="nav"><div class="wrap">
   <a class="brand" href="#top"><i><b style="background:var(--red);color:var(--red)"></b><b style="background:var(--yellow);color:var(--yellow)"></b><b style="background:var(--blue);color:var(--blue)"></b><b style="background:var(--green);color:var(--green)"></b></i>Anji Ayman Hamwi</a>
-  <div class="links"><a href="#security">Security</a><a href="#language">Language</a><a href="#task">Task</a><a href="#knowledge">Knowledge</a><a href="#speed">Inference & Compression</a><a href="#flymind">FlyMind</a><a href="#physical">Physical AI</a><a href="#journey">Journey</a></div>
-  <a class="btn" style="padding:8px 16px;font-size:14px" href="#contact">Contact</a>
+  <div class="links"><a href="#security">LEGO Security</a><a href="#language">Language</a><a href="#task">Task &amp; Knowledge</a><a href="#speed">Inference &amp; Compression</a><a href="#flymind">FlyMind</a><a href="#physical">Physical AI</a><a href="#journey">Journey</a></div>
+  <a class="btn mag" style="padding:8px 16px;font-size:14px" href="#contact">Contact</a>
 </div></nav>
 
-<header class="hero" id="top"><div class="wrap"><div class="sx">
-  <div class="tx rv">
-    <div class="kick"><s></s>Master builder of modular AI</div>
-    <div class="ar" dir="rtl" style="margin-top:22px">أنجي أيمن حموي</div>
-    <h1><span>Anji</span><span>Ayman</span><span class="g">Hamwi</span></h1>
-    <p class="motto">Life is <b style="background:var(--red)">LEGO</b>. Technology is <b style="background:var(--blue)">LEGO</b>. Intelligence is <b style="background:var(--green)">LEGO</b>.</p>
-    <p class="role">PhD Researcher · BITS Pilani, Goa</p>
-    <div class="cta"><a class="btn f" href="#security">Explore</a><a class="btn" href="https://www.researchgate.net/profile/Anji-Ayman-Hamwi" target="_blank" rel="noopener">ResearchGate ↗</a></div>
+<header class="hero" id="top" data-accent="#3d8bff"><div class="wrap"><div class="sx">
+  <div class="tx">
+    <div class="kick hero-stagger" style="--d:.05s"><s></s>Neural Surgery · Modular AI</div>
+    <div class="ar hero-stagger" dir="rtl" style="margin-top:22px;--d:.12s">أنجي أيمن حموي</div>
+    <h1>
+      <span class="line"><span style="--d:.16s">Anji</span></span>
+      <span class="line"><span style="--d:.26s">Ayman</span></span>
+      <span class="line"><span class="g" style="--d:.36s">Hamwi</span></span>
+    </h1>
+    <p class="motto hero-stagger" style="--d:.48s">Life is <b style="background:var(--red)">LEGO</b>. Technology is <b style="background:var(--blue)">LEGO</b>. Intelligence is <b style="background:var(--green)">LEGO</b>.</p>
+    <p class="role hero-stagger" style="--d:.56s">PhD Researcher · BITS Pilani, Goa — Opening black-box AI to cut, compose, and rebuild intelligence.</p>
+    <div class="cta hero-stagger" style="--d:.64s"><a class="btn f mag" href="#security">Read the story</a><a class="btn mag" data-scholar-link href="https://scholar.google.com/scholar?q=%22Anji+Ayman+Hamwi%22" target="_blank" rel="noopener">Google Scholar ↗</a><a class="btn mag" href="https://www.researchgate.net/profile/Anji-Ayman-Hamwi" target="_blank" rel="noopener">ResearchGate ↗</a></div>
   </div>
-  <canvas class="gl" id="c-hero" style="height:620px" aria-label="LEGO bricks assemble into a neural network with signals flowing between them"></canvas>
-</div></div></header>
+  <div class="stage" style="--c:var(--blue)">
+    <canvas class="gl" id="c-hero" style="height:620px" aria-label="An opaque AI monolith is laser-dissected into six interconnected LEGO AI pillars orbiting an S(AI) Super-AI core"></canvas>
+  </div>
+</div></div>
+</header>
 
-<section id="security"><div class="wrap"><div class="sx">
-  <div class="tx rv" style="--c:var(--blue)"><div class="kick" style="--c:var(--blue)"><s></s>Where I started</div>
-    <h2 style="--c:var(--blue)"><span class="g">Secure</span><br>AI</h2>
-    <p class="one">Federated learning and digital twins that catch attacks without anyone's data leaving home.</p>
+<section id="security" data-accent="#3d8bff" style="--c:var(--blue)"><div class="wrap"><div class="sx">
+  <div class="tx rv" style="--c:var(--blue)"><div class="kick" style="--c:var(--blue)"><s></s>Chapter 00 · Where the story began</div>
+    <h2 style="--c:var(--blue)"><span class="g">LEGO</span><br>Security</h2>
+    <p class="one">Before you can rebuild intelligence, you must learn to protect it. My work began in cybersecurity—isolating poisoning attacks and cutting off intrusions through federated learning and digital twins, without raw data ever leaving home.</p>
     <ol class="steps" id="st-sec"><li>Data stays local</li><li>Only updates travel</li><li>One global model</li><li>A digital twin of the network</li><li>Attack detected</li></ol></div>
-  <canvas class="gl" id="c-sec" aria-label="Federated learning: sites train locally and share only model updates; a digital twin detects an attack"></canvas>
-</div>
-<div class="fields" style="margin-top:40px">
-  <div class="rv"><div class="tags" style="margin-top:0"><span>Cybersecurity</span><span>Federated learning</span><span>Digital twins</span><span>Intrusion detection</span><span>Privacy-preserving AI</span><span>Adversarial ML</span><span>Blockchain security</span><span>Full-stack development</span></div></div>
-  <div class="paper rv"><small>PUBLISHED · SCIENTIFIC REPORTS · NATURE PORTFOLIO</small><h3>FL-TWIN: A Unified Federated Learning System for Intrusion Detection with Digital Twins Modelling</h3><a class="btn" href="https://doi.org/10.1038/s41598-026-58750-1" target="_blank" rel="noopener">Read the paper ↗</a></div>
-</div></div></section>
-
-<div class="band"><div class="wrap"><div class="kick rv" style="--c:var(--yellow)"><s></s>What I'm building now</div><p class="rv" style="margin-top:18px">I take AI apart, down to every neuron. <em>Then I rebuild it, brick by brick.</em></p></div></div>
-
-<section id="language"><div class="wrap"><div class="sx">
-  <div class="tx rv" style="--c:var(--red)"><div class="kick" style="--c:var(--red)"><s></s>LEGO · 01</div>
-    <h2 style="--c:var(--red)"><span class="g">LEGO</span><br>Language</h2>
-    <p class="one">Every language inside a model becomes a brick you can find, remove, put back and move to another model.</p>
-    <ol class="steps" id="st-lang"><li>Find</li><li>Snap out</li><li>Snap in</li><li>Move to another model</li></ol></div>
-  <canvas class="gl" id="c-lang" aria-label="A Swahili brick is found in Model A, snapped out, snapped back in, and moved to Model B"></canvas>
-</div></div></section>
-
-<section id="task"><div class="wrap"><div class="sx flip">
-  <div class="tx rv" style="--c:var(--yellow)"><div class="kick" style="--c:var(--yellow)"><s></s>LEGO · 02</div>
-    <h2 style="--c:var(--yellow)"><span class="g">LEGO</span><br>Task</h2>
-    <p class="one">Any task breaks into skill bricks, and the same bricks rebuild into new tasks.</p>
-    <ol class="steps" id="st-task"><li>One task</li><li>Skill bricks</li><li>A new task</li></ol></div>
-  <canvas class="gl" id="c-task" aria-label="A task built from skill bricks breaks apart and the bricks rebuild a different task"></canvas>
-</div></div></section>
-
-<section id="knowledge"><div class="wrap"><div class="sx">
-  <div class="tx rv" style="--c:var(--green)"><div class="kick" style="--c:var(--green)"><s></s>LEGO · 03</div>
-    <h2 style="--c:var(--green)"><span class="g">LEGO</span><br>Knowledge</h2>
-    <p class="one">New knowledge plugs in as its own brick and comes out cleanly. The model underneath stays as it was.</p>
-    <ol class="steps" id="st-know"><li>A trained model</li><li>Plug in knowledge</li><li>Nothing else changes</li><li>Remove cleanly</li></ol></div>
-  <canvas class="gl" id="c-know" aria-label="A knowledge brick plugs into a model, changes one answer, and is removed cleanly"></canvas>
-</div></div></section>
-
-<div class="sep"></div>
-<section id="speed"><div class="wrap">
-  <div class="rv" style="--c:var(--cyan)"><div class="kick" style="--c:var(--cyan)"><s></s>Inference · Compression</div>
-    <h2 style="--c:var(--cyan)"><span class="g">Faster.</span> Smaller.</h2>
-    <p class="one" style="max-width:640px">We use physics-inspired AI and quantum physics to make large models run faster and take up less space.</p>
-    <div class="chips"><span>Physics-inspired AI</span><span>Quantum physics</span></div></div>
-  <div class="duo">
-    <div class="card rv" style="--c:var(--cyan)"><canvas class="gl" id="c-qira" aria-label="Words pass through model layers; easy words exit early, hard words go deep"></canvas>
-      <div class="cx"><div class="kick" style="--c:var(--cyan)"><s></s>Inference</div><h3>QIRA</h3><p>Easy words exit early. Only the hard ones go all the way through the model.</p>
-      <ol class="steps" id="st-qira"><li>Read</li><li>Exit early</li><li>Go deep</li></ol></div></div>
-    <div class="card rv" style="--c:var(--purple)"><canvas class="gl" id="c-comp" aria-label="Model weights become a quantum wave, then collapse into a compact model"></canvas>
-      <div class="cx"><div class="kick" style="--c:var(--purple)"><s></s>Compression</div><h3>Quantum compression</h3><p>Weights spread into a quantum wave, then collapse into a compact model that keeps what matters.</p>
-      <ol class="steps" id="st-comp"><li>Large model</li><li>Superposition</li><li>Compact model</li></ol></div></div>
+  <div class="stage rv" style="--c:var(--blue)">
+    <canvas class="gl" id="c-sec" aria-label="LEGO Security FL-TWIN: sites train locally inside privacy domes, defense ring purifies poisoned updates, digital twins roll back attacks, and a unified shield blocks DDoS"></canvas>
   </div>
+</div>
+<div class="fields" style="margin-top:44px">
+  <div class="rv"><div class="tags" style="margin-top:0">
+    <span style="--i:0">Cybersecurity</span><span style="--i:1">Federated learning</span><span style="--i:2">Digital twins</span><span style="--i:3">Intrusion detection</span><span style="--i:4">Privacy-preserving AI</span><span style="--i:5">Adversarial ML</span><span style="--i:6">Blockchain security</span><span style="--i:7">Full-stack development</span>
+  </div></div>
+  <div class="pub-shelf rv" style="margin-top:0" data-pub-section="security" data-scholar-hint="FL-TWIN federated learning digital twins"></div>
+</div></div></section>
+
+<div class="band" data-accent="#ffc93c"><div class="wrap"><div class="kick rv" style="--c:var(--yellow)"><s></s>The Turning Point · Neural Surgery</div><p class="rv" style="margin-top:18px">Intelligence was never meant to remain a black box. Through precision neural surgery, I open AI models and cut along their natural seams—<em>transforming monoliths we merely train into living LEGO bricks for the next era of human discovery.</em></p></div></div>
+
+<section id="language" data-accent="#ff3b47" style="--c:var(--red)"><div class="wrap"><div class="sx">
+  <div class="tx rv" style="--c:var(--red)"><div class="kick" style="--c:var(--red)"><s></s>Chapter 01 · Surgery on Language</div>
+    <h2 style="--c:var(--red)"><span class="g">LEGO</span><br>Language</h2>
+    <p class="one">First, I asked where human language lives inside a neural network. Through surgical precision, Arabic, English, Russian, Hindi, German, and Turkish each become a clean brick you can cut out, preserve, snap back, or transplant into another model.</p>
+    <ol class="steps" id="st-lang"><li>Discover global languages</li><li>Cut out cleanly</li><li>Snap back intact</li><li>Transplant across models</li></ol></div>
+  <div class="stage rv" style="--c:var(--red)">
+    <canvas class="gl" id="c-lang" aria-label="Global language bricks—Arabic, English, Russian, Hindi, German, Turkish—are discovered in Model A, cut out cleanly, snapped back, and transplanted to Model B"></canvas>
+  </div>
+</div>
+<div class="pub-shelf rv" data-pub-section="language" data-scholar-hint="LEGO Language modular multilingual"></div>
 </div></section>
 
-<section id="flymind" style="padding-top:60px"><div class="wrap"><div class="sx">
-  <div class="tx rv" style="--c:var(--purple)"><div class="kick" style="--c:var(--purple)"><s></s>Built from scratch</div>
-    <h2 style="--c:var(--purple)"><span class="g">FlyMind</span></h2>
-    <div class="si">S(AI) <span>· Super AI</span></div>
-    <p class="one" style="margin-top:20px">We build the model from scratch, out of a real fly brain.</p>
-    <ol class="steps" id="st-fly"><li>Living neurons</li><li>Neurons become bricks</li><li>An AI model</li><li>The model thinks</li></ol></div>
-  <canvas class="gl" id="c-fly" style="height:600px" aria-label="Living fly neurons fire signals, turn into bricks and assemble into an AI model"></canvas>
-</div></div></section>
-
-<section id="physical" style="padding-top:60px"><div class="wrap"><div class="sx flip">
-  <div class="tx rv" style="--c:var(--cyan)"><div class="kick" style="--c:var(--cyan)"><s></s>Physical AI</div>
-    <h2 style="--c:var(--cyan)"><span class="g">Humanoid</span><br>robotics</h2>
-    <p class="one">The software brain for humanoid robots, built from bricks, for Earth and Mars.</p>
-    <ol class="steps" id="st-robo"><li>Build the body</li><li>Snap in skills</li><li>Act on Earth</li><li>Act on Mars</li></ol></div>
-  <canvas class="gl" id="c-robo" style="height:600px" aria-label="A humanoid robot made of bricks assembles, receives skills and walks on Earth and then Mars"></canvas>
-</div></div></section>
+<section id="task" data-accent="#ffc93c" style="--c:var(--yellow)"><div class="wrap"><div class="sx flip">
+  <div class="tx rv" style="--c:var(--yellow)"><div class="kick" style="--c:var(--yellow)"><s></s>Chapter 02 · Surgery on Skills &amp; Memory</div>
+    <h2 style="--c:var(--yellow)"><span class="g">LEGO</span><br>Task &amp; Knowledge</h2>
+    <p class="one">If language can be separated cleanly, so can capability and memory. We cut complex tasks into reusable skill bricks and isolate knowledge into plug-ins—so one untouched core recomposes into new expertise without retraining or forgetting.</p>
+    <ol class="steps" id="st-tk"><li>One untouched core</li><li>Snap in skill bricks</li><li>Plug in new knowledge</li><li>Recompose cleanly</li></ol></div>
+  <div class="stage rv" style="--c:var(--yellow)">
+    <canvas class="gl" id="c-tk" aria-label="A central AI model receives modular skill bricks on the left and plug-in knowledge bricks on the right, recomposing cleanly without altering the base model"></canvas>
+  </div>
+</div>
+<div class="pub-shelf rv" data-pub-section="task-knowledge" data-scholar-hint="LEGO Task LEGO Knowledge modular skills editing"></div>
+</div></section>
 
 <div class="sep"></div>
-<section id="journey"><div class="wrap"><div class="jr">
-  <img class="rv" src="assets/anji-lab.jpg" alt="Anji Ayman Hamwi">
-  <div class="rv"><div class="kick" style="--c:var(--yellow)"><s></s>Journey</div><h2 style="font-size:clamp(38px,4.6vw,62px)">From Syria to Goa, brick by brick.</h2>
+<section id="speed" data-accent="#38e1ff" style="--c:var(--cyan)"><div class="wrap">
+  <div class="rv" style="--c:var(--cyan)"><div class="kick" style="--c:var(--cyan)"><s></s>Chapter 03 · Laws of Nature</div>
+    <h2 style="--c:var(--cyan)"><span class="g">LEGO</span><br>Inference &amp; Compression</h2>
+    <p class="one" style="max-width:720px">Once intelligence is modular, it must also move at the speed of thought and fit where life happens. Guided by physics, chemistry, mathematics, and quantum science—we cut away redundant computation to accelerate inference and condense giant models into lean, adaptable intelligence.</p>
+    <div class="chips"><span>Physics</span><span>Chemistry</span><span>Mathematics</span><span>Quantum Science</span></div></div>
+  <div class="duo">
+    <div class="card rv glow-box" style="--c:var(--cyan)">
+      <div class="stage" style="--c:var(--cyan)"><canvas class="gl" id="c-qira" aria-label="Adaptive inference streams cut redundant depth and accelerate computation dynamically through neural layers"></canvas></div>
+      <div class="cx"><div class="kick" style="--c:var(--cyan)"><s></s>Inference</div><h3>Accelerated Inference</h3><p>Cutting unnecessary computation on the fly—routing signals dynamically so intelligence thinks dramatically faster with minimal waste.</p>
+      <ol class="steps" id="st-qira"><li>Adaptive flow</li><li>Fast pathways</li><li>Deep reasoning</li></ol></div></div>
+    <div class="card rv glow-box" style="--c:var(--purple)">
+      <div class="stage" style="--c:var(--purple)"><canvas class="gl" id="c-comp" aria-label="A massive model transforms through physical, chemical, and mathematical principles into a compact, adaptable model"></canvas></div>
+      <div class="cx"><div class="kick" style="--c:var(--purple)"><s></s>Compression</div><h3>Adaptive Compression</h3><p>Guided by natural and mathematical laws—condensing massive models into leaner, high-fidelity bricks that preserve core intelligence.</p>
+      <ol class="steps" id="st-comp"><li>Massive model</li><li>Natural laws</li><li>Compact intelligence</li></ol></div></div>
+  </div>
+  <div class="pub-shelf rv" data-pub-section="speed" data-scholar-hint="inference acceleration model compression physics mathematics quantum"></div>
+</div></section>
+
+<section id="flymind" data-accent="#a07bff" style="padding-top:60px;--c:var(--purple)"><div class="wrap"><div class="sx">
+  <div class="tx rv" style="--c:var(--purple)"><div class="kick" style="--c:var(--purple)"><s></s>Chapter 04 · Building from Life Itself</div>
+    <h2 style="--c:var(--purple)"><span class="g">LEGO</span><br>FlyMind</h2>
+    <div class="si">S(AI) <span>· Super AI</span></div>
+    <p class="one" style="margin-top:20px">After performing surgery on artificial models, I asked a deeper question: how did nature build intelligence from scratch? We translate the real wiring of a living fly brain into modular bricks to grow a new class of intelligence from the ground up.</p>
+    <ol class="steps" id="st-fly"><li>Living neurons</li><li>Neurons become bricks</li><li>An AI model</li><li>The model thinks</li></ol></div>
+  <div class="stage rv" style="--c:var(--purple)">
+    <canvas class="gl" id="c-fly" style="height:600px" aria-label="Living fly neurons fire signals, turn into bricks and assemble into an AI model"></canvas>
+  </div>
+</div>
+<div class="pub-shelf rv" data-pub-section="flymind" data-scholar-hint="FlyMind Drosophila connectome"></div>
+</div></section>
+
+<section id="physical" data-accent="#38e1ff" style="padding-top:60px;--c:var(--cyan)"><div class="wrap"><div class="sx flip">
+  <div class="tx rv" style="--c:var(--cyan)"><div class="kick" style="--c:var(--cyan)"><s></s>Chapter 05 · Where Every Brick Converges</div>
+    <h2 style="--c:var(--cyan)"><span class="g">LEGO</span><br>Physical AI</h2>
+    <p class="one">This is where the entire LEGO story meets the real world—pure vision and a modular software mind for humanoid systems, snapping together security, language, task, knowledge, fast inference, and FlyMind into one adaptable intelligence.</p>
+    <ol class="steps" id="st-robo"><li>Optical vision stream</li><li>Snap in the LEGO mind</li><li>Real-time control loop</li><li>Swap a brick to adapt</li></ol></div>
+  <div class="stage rv" style="--c:var(--cyan)">
+    <canvas class="gl" id="c-robo" style="height:600px" aria-label="Pure optical vision stream feeds into a modular LEGO software mind combining Security, Language, Task and Knowledge, Fast Inference, and FlyMind into real-time humanoid control"></canvas>
+  </div>
+</div>
+<div class="pub-shelf rv" data-pub-section="physical" data-scholar-hint="LEGO Physical AI humanoid vision software"></div>
+</div></section>
+
+<div class="sep"></div>
+<section id="journey" data-accent="#ffc93c"><div class="wrap"><div class="jr">
+  <div class="jr-photo rv"><img src="assets/anji-lab.jpg" alt="Anji Ayman Hamwi"></div>
+  <div class="rv"><div class="kick" style="--c:var(--yellow)"><s></s>The Builder Behind the Bricks</div><h2 style="font-size:clamp(38px,4.6vw,62px)">From Syria to Goa, brick by brick.</h2>
+    <p class="one" style="margin-bottom:22px;max-width:560px">From leading engineering teams in Syria, to researching AI security in Punjab, to pioneering neural surgery and modular intelligence as a PhD researcher at BITS Pilani, Goa.</p>
     <div class="tl">
-      <div><span>2026 —</span><p><b>PhD, Computer Science & Information Systems</b><em>BITS Pilani, Goa</em></p></div>
-      <div><span>2024 — 2026</span><p><b>M.Tech, Cyber Security</b><em>Central University of Punjab</em></p></div>
-      <div><span>2023</span><p><b>Software Manager</b><em>ICT Incubator</em></p></div>
-      <div><span>2021 — 2023</span><p><b>Software Manager</b><em>The First Dream</em></p></div>
-      <div><span>2018 — 2023</span><p><b>B.Eng, Information Technology</b><em>University of Tartous, Syria</em></p></div>
-      <div><span>2017 — 2020</span><p><b>Freelance Web Developer</b><em>Self-employed</em></p></div>
+      <div style="--i:0"><span>2026 —</span><p><b>PhD, Computer Science & Information Systems</b><em>BITS Pilani, Goa</em></p></div>
+      <div style="--i:1"><span>2024 — 2026</span><p><b>M.Tech, Cyber Security</b><em>Central University of Punjab</em></p></div>
+      <div style="--i:2"><span>2023</span><p><b>Software Manager</b><em>ICT Incubator</em></p></div>
+      <div style="--i:3"><span>2021 — 2023</span><p><b>Software Manager</b><em>The First Dream</em></p></div>
+      <div style="--i:4"><span>2018 — 2023</span><p><b>B.Eng, Information Technology</b><em>University of Tartous, Syria</em></p></div>
+      <div style="--i:5"><span>2017 — 2020</span><p><b>Freelance Web Developer</b><em>Self-employed</em></p></div>
     </div></div>
 </div></div></section>
 
-<section class="end" id="contact"><div class="wrap">
-  <div class="kick rv"><s></s>Let's build</div>
+<section class="end" id="contact" data-accent="#ff3b47"><div class="wrap">
+  <div class="kick rv"><s></s>Open Collaboration</div>
   <h2 class="rv">Have a brick that fits?</h2>
-  <div class="cta rv"><a class="btn f" href="mailto:anjianooj@gmail.com">anjianooj@gmail.com</a><a class="btn" href="https://www.researchgate.net/profile/Anji-Ayman-Hamwi" target="_blank" rel="noopener">ResearchGate ↗</a></div>
+  <p class="one rv" style="margin:0 auto 28px;max-width:540px">Always open to bold research collaborations, scientific dialogue, and building the next era of modular intelligence.</p>
+  <div class="cta rv"><a class="btn f mag" href="mailto:anjianooj@gmail.com">anjianooj@gmail.com</a><a class="btn mag" data-scholar-link href="https://scholar.google.com/scholar?q=%22Anji+Ayman+Hamwi%22" target="_blank" rel="noopener">Google Scholar ↗</a><a class="btn mag" href="https://www.researchgate.net/profile/Anji-Ayman-Hamwi" target="_blank" rel="noopener">ResearchGate ↗</a></div>
 </div></section>
 <footer><div class="wrap"><span>© <span id="yr"></span> Anji Ayman Hamwi</span><span>built brick by brick</span></div></footer>
 
 <script>
-document.getElementById('yr').textContent=new Date().getFullYear();
-const nav=document.getElementById('nav');addEventListener('scroll',()=>nav.classList.toggle('on',scrollY>20),{passive:true});
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
-document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+(function(){
+  document.getElementById('yr').textContent=new Date().getFullYear();
+  const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const nav=document.getElementById('nav');
+  const pbar=document.getElementById('progress-bar');
+
+  function onScroll(){
+    const y=window.scrollY;
+    nav.classList.toggle('on',y>20);
+    const max=Math.max(1,document.documentElement.scrollHeight-window.innerHeight);
+    pbar.style.transform=`scaleX(${Math.min(1,Math.max(0,y/max))})`;
+  }
+  addEventListener('scroll',onScroll,{passive:true});
+  onScroll();
+
+  // Scroll reveal
+  const io=new IntersectionObserver(es=>es.forEach(e=>{
+    if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}
+  }),{threshold:.12});
+  document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+
+  // Dynamic ambient accent color + active nav link synced to viewport section
+  const navLinks=[...document.querySelectorAll('nav .links a')];
+  const sections=[...document.querySelectorAll('[data-accent]')];
+  const secIO=new IntersectionObserver(es=>{
+    es.forEach(e=>{
+      if(!e.isIntersecting)return;
+      const col=e.target.getAttribute('data-accent');
+      if(col)document.documentElement.style.setProperty('--active-c',col);
+      const id=e.target.id;
+      if(id)navLinks.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+id));
+    });
+  },{rootMargin:'-35% 0px -45% 0px',threshold:0});
+  sections.forEach(s=>secIO.observe(s));
+
+  // Mouse spotlight tracking on stages & glowing cards
+  if(!RM){
+    document.querySelectorAll('.stage,.glow-box').forEach(el=>{
+      el.addEventListener('pointermove',ev=>{
+        const r=el.getBoundingClientRect();
+        el.style.setProperty('--mx',((ev.clientX-r.left)/r.width*100).toFixed(1)+'%');
+        el.style.setProperty('--my',((ev.clientY-r.top)/r.height*100).toFixed(1)+'%');
+      },{passive:true});
+    });
+
+    // Subtle magnetic pull on CTA buttons
+    document.querySelectorAll('.btn.mag').forEach(btn=>{
+      btn.addEventListener('pointermove',ev=>{
+        const r=btn.getBoundingClientRect();
+        const dx=(ev.clientX-(r.left+r.width/2))*.18;
+        const dy=(ev.clientY-(r.top+r.height/2))*.24;
+        btn.style.transform=`translate3d(${dx.toFixed(1)}px,${(dy-2).toFixed(1)}px,0)`;
+      });
+      btn.addEventListener('pointerleave',()=>{btn.style.transform=''});
+    });
+  }
+})();
 </script>
 <script src="motion.js"></script>
+<script src="scholar-sync.js"></script>
 </body>
 </html>

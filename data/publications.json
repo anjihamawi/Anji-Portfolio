@@ -1,0 +1,18 @@
+{
+  "author": "Anji Ayman Hamwi",
+  "openalex_author_id": "A5139009053",
+  "updated_at": "2026-12-18T00:00:00Z",
+  "publications": [
+    {
+      "id": "10.1038/s41598-026-58750-1",
+      "title": "FL-TWIN: A Unified Federated Learning System for Intrusion Detection with Digital Twins Modelling",
+      "venue": "Scientific Reports · Nature Portfolio",
+      "year": 2026,
+      "doi": "10.1038/s41598-026-58750-1",
+      "url": "https://doi.org/10.1038/s41598-026-58750-1",
+      "citations": 6,
+      "authors": ["Anji Ayman Hamwi", "Meenakshi Mittal"],
+      "sections": ["security"]
+    }
+  ]
+}
