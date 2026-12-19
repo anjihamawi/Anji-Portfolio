@@ -2,7 +2,7 @@
 
 > Life is LEGO. Technology is LEGO. Intelligence is LEGO.
 
-Personal research portfolio unified under the **LEGO** philosophy: **LEGO Security** (FL-TWIN, *Scientific Reports* 2026), **LEGO Language**, **LEGO Task**, **LEGO Knowledge**, **LEGO Inference & Compression** (QIRA & Quantum Compression), **LEGO FlyMind** (S(AI)), and **LEGO Physical AI**.
+Personal research portfolio unified under the **LEGO** philosophy: **LEGO Security**, **LEGO Language**, **LEGO Task**, **LEGO Knowledge**, **LEGO Inference & Compression**, **LEGO FlyMind** (S(AI)), and **LEGO Physical AI**.
 
 ## Automatic Live Publications Sync
 Every research section automatically checks live academic indexes (**OpenAlex** Author ID `A5139009053` + **Crossref**) directly in the browser via `scholar-sync.js`, AND `.github/workflows/sync-publications.yml` runs daily on GitHub to sync OpenAlex, Crossref, and arXiv into `data/publications.json`. Any newly published paper is automatically classified and placed under its matching LEGO section with zero manual edits.
