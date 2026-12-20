@@ -1,7 +1,7 @@
 {
   "author": "Anji Ayman Hamwi",
   "openalex_author_id": "A5139009053",
-  "updated_at": "2026-12-18T00:00:00Z",
+  "updated_at": "2026-12-20T11:41:27Z",
   "publications": [
     {
       "id": "10.1038/s41598-026-58750-1",
@@ -11,8 +11,43 @@
       "doi": "10.1038/s41598-026-58750-1",
       "url": "https://doi.org/10.1038/s41598-026-58750-1",
       "citations": 6,
-      "authors": ["Anji Ayman Hamwi", "Meenakshi Mittal"],
-      "sections": ["security"]
+      "authors": [
+        "Anji Ayman Hamwi",
+        "Meenakshi Mittal"
+      ],
+      "sections": [
+        "security"
+      ]
+    },
+    {
+      "id": "10.1016/0022-3697(95)00332-0",
+      "title": "Fluorine reactivity with graphite and fullerenes. fluoride derivatives and some practical electrochemical applications",
+      "venue": "Journal of Physics and Chemistry of Solids",
+      "year": 1996,
+      "doi": "10.1016/0022-3697(95)00332-0",
+      "url": "https://doi.org/10.1016/0022-3697(95)00332-0",
+      "citations": 129,
+      "authors": [
+        "A. Hamwi"
+      ],
+      "sections": [
+        "language"
+      ]
+    },
+    {
+      "id": "10.1097/00006205-199012000-00005",
+      "title": "Screening Mammography",
+      "venue": "The Nurse Practitioner",
+      "year": 1990,
+      "doi": "10.1097/00006205-199012000-00005",
+      "url": "https://doi.org/10.1097/00006205-199012000-00005",
+      "citations": 3,
+      "authors": [
+        "Deborah A. Hamwi"
+      ],
+      "sections": [
+        "language"
+      ]
     }
   ]
 }
